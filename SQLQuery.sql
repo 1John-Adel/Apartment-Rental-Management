@@ -1,46 +1,48 @@
--- CREATE DATABASE Rentals
+ --CREATE DATABASE Rentals
 
--- ON PRIMARY
--- (
---    NAME = Rentals_Primary,
---    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals.mdf',
---    SIZE = 10MB,
---    MAXSIZE = 100MB,
---    FILEGROWTH = 5MB
--- ),
+ --ON PRIMARY
+ --(
+ --   NAME = Rentals_Primary,
+ --   FILENAME = 'C:\sqlRentals.mdf',
+ --   SIZE = 10MB,
+ --   MAXSIZE = 100MB,
+ --   FILEGROWTH = 5MB
+ --),
 
--- (
---    NAME = Rentals_Secondary,
---    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Secondary.ndf',
---    SIZE = 10MB,
---    MAXSIZE = 100MB,
---    FILEGROWTH = 5MB
--- )
+ --(
+ --   NAME = Rentals_Secondary,
+ --   FILENAME = 'C:\sqlRentals_Secondary.ndf',
+ --   SIZE = 10MB,
+ --   MAXSIZE = 100MB,
+ --   FILEGROWTH = 5MB
+ --)
 
--- LOG ON
--- (
---    NAME = Rentals_Log,
---    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Log.ldf',
---    SIZE = 5MB,
---    MAXSIZE = 50MB,
---    FILEGROWTH = 5MB
--- ),
+ --LOG ON
+ --(
+ --   NAME = Rentals_Log,
+ --   FILENAME = 'C:\sqlRentals_Log.ldf',
+ --   SIZE = 5MB,
+ --   MAXSIZE = 50MB,
+ --   FILEGROWTH = 5MB
+ --),
 
--- (
---    NAME = Rentals_Log2,
---    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Log2.ldf',
---    SIZE = 5MB,
---    MAXSIZE = 50MB,
---    FILEGROWTH = 5MB
--- );
+ --(
+ --   NAME = Rentals_Log2,
+ --   FILENAME = 'C:\sqlRentals_Log2.ldf',
+ --   SIZE = 5MB,
+ --   MAXSIZE = 50MB,
+ --   FILEGROWTH = 5MB
+ --);
+ drop table if exists property_owners;
+ drop table if exists maintenance_requests;
+ drop table if exists payments;
+ drop table if exists owners;
+ drop table if exists leases;
+ drop table if exists tenants;
+ drop table if exists properties;
 
-drop table if exists owners;
-drop table if exists properties;
-drop table if exists property_owners;
-drop table if exists tenants;
-drop table if exists leases;
-drop table if exists payments;
-drop table if exists maintenance_requests;
+
+ Drop view if exists vw_available_properties
 
 USE Rentals;
 
