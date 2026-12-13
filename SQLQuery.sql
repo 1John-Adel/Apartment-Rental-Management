@@ -1,38 +1,46 @@
---CREATE DATABASE Rentals
+-- CREATE DATABASE Rentals
 
---ON PRIMARY
---(
+-- ON PRIMARY
+-- (
 --    NAME = Rentals_Primary,
 --    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals.mdf',
 --    SIZE = 10MB,
 --    MAXSIZE = 100MB,
 --    FILEGROWTH = 5MB
---),
+-- ),
 
---(
+-- (
 --    NAME = Rentals_Secondary,
 --    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Secondary.ndf',
 --    SIZE = 10MB,
 --    MAXSIZE = 100MB,
 --    FILEGROWTH = 5MB
---)
+-- )
 
---LOG ON
---(
+-- LOG ON
+-- (
 --    NAME = Rentals_Log,
 --    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Log.ldf',
 --    SIZE = 5MB,
 --    MAXSIZE = 50MB,
 --    FILEGROWTH = 5MB
---),
+-- ),
 
---(
+-- (
 --    NAME = Rentals_Log2,
 --    FILENAME = 'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\Rentals_Log2.ldf',
 --    SIZE = 5MB,
 --    MAXSIZE = 50MB,
 --    FILEGROWTH = 5MB
---);
+-- );
+
+drop table if exists owners;
+drop table if exists properties;
+drop table if exists property_owners;
+drop table if exists tenants;
+drop table if exists leases;
+drop table if exists payments;
+drop table if exists maintenance_requests;
 
 USE Rentals;
 
@@ -148,23 +156,14 @@ CREATE TABLE maintenance_requests (
 
 -- ----------------------------------------------------------------phase 2-------------------------------------------------------------------------------
 
-Declare @own_ahmed INT, @own_mahmoud INT, @own_karim INT, @own_yasser INT, @own_nader INT;
-Declare @prop_sunny INT, @prop_cozy INT, @prop_modern INT, @prop_beachfront INT, @prop_mountain INT;
-declare @tenant_ali INT, @tenant_nour INT, @tenant_hanna INT, @tenant_tarek INT, @tenant_yarra INT, @tenant_sobhy INT;
-declare @lease_ali INT, @lease_nour INT, @lease_hanna INT, @lease_tarek INT, @lease_yarra INT, @lease_sobhy INT;
 
 Insert INTO owners (name, email, phone, job, birthday) VALUES
-('Ahmed Hassan', 'ahmed.hassan@example.com', '555-1234', 'Software Engineer', '1985-06-15'),
-('Mahmoud Ahmed', 'mahmoud.ahmed@example.com', '555-5678', 'Graphic Designer', '1990-03-20'),
-('Karim Ali', 'karim.ali@example.com', '555-9012', 'Sales Associate', '1988-11-30'),
-('Yasser Hassan', 'yasser.hassan@example.com', '555-3456', 'Marketing Specialist', '1987-09-10'),
-('Nader Youssef', 'nader.youssef@example.com', '555-7890', 'Human Resources Manager', '1986-07-25');
+('Ahmed Hassan', 'ahmed.hassan@gmail.com', '01012345678', 'Software Engineer', '1985-06-15'),
+('Mahmoud Ahmed', 'mahmoud.ahmed@gmail.com', '01087654321', 'Graphic Designer', '1990-03-20'),
+('Karim Ali', 'karim.ali@gmail.com', '01011111111', 'Sales Associate', '1988-11-30'),
+('Yasser Hassan', 'yasser.hassan@gmail.com', '01022222222', 'Marketing Specialist', '1987-09-10'),
+('Nader Youssef', 'nader.youssef@gmail.com', '01033333333', 'Human Resources Manager', '1986-07-25');
 
-Select @own_ahmed = OWNER_ID from owners where email = 'ahmed.hassan@example.com';
-Select @own_mahmoud = OWNER_ID from owners where email = 'mahmoud.ahmed@example.com';
-Select @own_karim = OWNER_ID from owners where email = 'karim.ali@example.com';
-Select @own_yasser = OWNER_ID from owners where email = 'yasser.hassan@example.com';
-Select @own_nader = OWNER_ID from owners where email = 'nader.youssef@example.com';
 
 -- ----------------
 
@@ -175,105 +174,191 @@ insert INTO properties (name, price, location, city, country, status) VALUES
 ('Beachfront Villa', 2500.00, '321 Beach Rd', 'Hurghada', 'Egypt', 'available'),
 ('Mountain Cabin', 1000.00, '654 Pine St', 'Aswan', 'Egypt', 'available');
 
-Select @prop_sunny = PROPERTY_ID from properties where name = 'Sunny Apartment';
-Select @prop_cozy = PROPERTY_ID from properties where name = 'Cozy Cottage';
-Select @prop_modern = PROPERTY_ID from properties where name = 'Modern Loft';
-Select @prop_beachfront = PROPERTY_ID from properties where name = 'Beachfront Villa';
-Select @prop_mountain = PROPERTY_ID from properties where name = 'Mountain Cabin';
 
 -- ----------------
 
 insert INTO property_owners (property_id, owner_id) VALUES
-(@prop_sunny, @own_ahmed),
-(@prop_cozy, @own_mahmoud),
-(@prop_modern, @own_karim),
-(@prop_beachfront, @own_yasser),
-(@prop_mountain, @own_nader);
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4),
+(5, 5);
 
 
 -- =============================
-
 insert INTO tenants (name, email, phone, job, nationality, birthday, national_num, passport_num) VALUES
-('Ali Mohamed', 'ali.mohamed@example.com', '555-1111', 'Teacher', 'Egyptian', '1992-04-12', '123456789', 'P123456789'),
-('Nour Eldin', 'nour.eldin@example.com', '555-2222', 'Doctor', 'Egyptian', '1990-08-20', '987654321', 'P987654321'),
-('Hanna Khaled', 'hanna.khaled@example.com', '555-3333', 'Engineer', 'Egyptian', '1991-12-05', '456789123', 'P456789123'),
-('Tarek Samir', 'tarek.samir@example.com', '555-4444', 'Architect', 'Egyptian', '1989-01-15', '321654987', 'P321654987'),
-('Yarra Youssef', 'yarra.youssef@example.com', '555-5555', 'Artist', 'Egyptian', '1993-06-30', '789123456', 'P789123456'),
-('Sobhy Mohamed', 'sobhy.mohamed@example.com', '555-6666', 'Journalist', 'Egyptian', '1990-11-10', '345678912', 'P345678912');
+('Mostafa Mahmoud', 'Mostafa.Mahmoud@gmail.com', '01024355185', 'Teacher', 'Egyptian', '1992-04-12', '123456789', 'P123456789'),
+('Hazem Genedy', 'hazem.genedy@gmail.com', '01012345678', 'Doctor', 'Egyptian', '1990-08-20', '987654321', 'P987654321'),
+('John Adel', 'john.adel@gmail.com', '01098765432', 'Engineer', 'Egyptian', '1991-12-05', '456789123', 'P456789123'),
+('Mazen Ibrahim', 'mazen.ibrahim@gmail.com', '01055555555', 'Architect', 'Egyptian', '1989-01-15', '321654987', 'P321654987'),
+('Yoeel Ayman', 'yoeel.ayman@gmail.com', '01011111111', 'Artist', 'Egyptian', '1993-06-30', '789123456', 'P789123456'),
+('John Yasser', 'john.yasser@gmail.com', '01022222222', 'Journalist', 'Egyptian', '1990-11-10', '345678912', 'P345678912');
 
-Select @tenant_ali = TENANT_ID from tenants where email = 'ali.mohamed@example.com';
-Select @tenant_nour = TENANT_ID from tenants where email = 'nour.eldin@example.com';
-Select @tenant_hanna = TENANT_ID from tenants where email = 'hanna.khaled@example.com';
-Select @tenant_tarek = TENANT_ID from tenants where email = 'tarek.samir@example.com';
-Select @tenant_yarra = TENANT_ID from tenants where email = 'yarra.youssef@example.com';
-Select @tenant_sobhy = TENANT_ID from tenants where email = 'sobhy.mohamed@example.com';
 
 -- ============================
 
 insert INTO leases (tenant_id, property_id, start_date, end_date, monthly_rent, sec_deposit, status) VALUES
-(@tenant_ali, @prop_sunny, '2024-01-01', '2024-12-31', 1200.00, 1200.00, 'active');
-set @lease_ali = SCOPE_IDENTITY();
+(1, 1, '2024-01-01', '2024-12-31', 1200.00, 1200.00, 'active');
 
 insert INTO leases (tenant_id, property_id, start_date, end_date, monthly_rent, sec_deposit, status) VALUES
-(@tenant_nour, @prop_cozy, '2024-02-01', '2025-01-31', 800.00, 800.00, 'active');
-set @lease_nour = SCOPE_IDENTITY();
+(2, 2, '2024-02-01', '2025-01-31', 800.00, 800.00, 'active');
 
 insert INTO leases (tenant_id, property_id, start_date, end_date, monthly_rent, sec_deposit, status) VALUES
-(@tenant_hanna, @prop_modern, '2024-03-01', '2025-02-28', 1500.00, 1500.00, 'active');
-set @lease_hanna = SCOPE_IDENTITY();
+(3, 3, '2024-03-01', '2025-02-28', 1500.00, 1500.00, 'active');
 
 insert INTO leases (tenant_id, property_id, start_date, end_date, monthly_rent, sec_deposit, status) VALUES
-(@tenant_tarek, @prop_beachfront, '2024-04-01', '2025-03-31', 2500.00, 2500.00, 'active');
-set @lease_tarek = SCOPE_IDENTITY();
+(4, 4, '2024-04-01', '2025-03-31', 2500.00, 2500.00, 'active');
 
 insert INTO leases (tenant_id, property_id, start_date, end_date, monthly_rent, sec_deposit, status) VALUES
-(@tenant_yarra, @prop_mountain, '2024-05-01', '2025-04-30', 1000.00, 1000.00, 'active');
-set @lease_yarra = SCOPE_IDENTITY();
+(5, 5, '2024-05-01', '2025-04-30', 1000.00, 1000.00, 'active');
 
 -- ==============================
 
 insert INTO payments (lease_id, amount, date, method, gateway, status) VALUES
-(@lease_ali, 1200.00, '2024-01-01', 'Credit Card', 'PayPal', 'completed'),
-(@lease_nour, 800.00, '2024-02-01', 'Bank Transfer', NULL, 'completed'),
-(@lease_hanna, 1500.00, '2024-03-01', 'Cash', NULL, 'completed'),
-(@lease_tarek, 2500.00, '2024-04-01', 'Credit Card', 'Stripe', 'completed'),
-(@lease_yarra, 1000.00, '2024-05-01', 'Bank Transfer', NULL, 'completed');
+(1, 1200.00, '2024-01-01', 'Credit Card', 'PayPal', 'completed'),
+(2, 800.00, '2024-02-01', 'Bank Transfer', NULL, 'completed'),
+(3, 1500.00, '2024-03-01', 'Cash', NULL, 'completed'),
+(4, 2500.00, '2024-04-01', 'Credit Card', 'Stripe', 'completed'),
+(5, 1000.00, '2024-05-01', 'Bank Transfer', NULL, 'completed');
 
 
 -- ===============================
 
 insert INTO maintenance_requests (property_id, tenant_id, title, body, department, priority, status, media_url) VALUES
-(@prop_sunny, @tenant_ali, 'Leaking Faucet', 'The faucet in the kitchen is leaking and needs to be fixed.', 'Plumbing', 'high', 'open', NULL),
-(@prop_cozy, @tenant_nour, 'Broken Heater', 'The heater is not working properly and needs repair.', 'HVAC', 'medium', 'in_progress', NULL),
-(@prop_modern, @tenant_hanna, 'Electrical Issue', 'There are frequent power outages in the apartment.', 'Electrical', 'urgent', 'open', NULL),
-(@prop_beachfront, @tenant_tarek, 'Pest Infestation', 'There are pests in the living room that need to be addressed.', 'Pest Control', 'high', 'open', NULL),
-(@prop_mountain, @tenant_yarra, 'Roof Leak', 'There is a leak in the roof that needs immediate attention.', 'Roofing', 'urgent', 'open', NULL);
+(1, 1, 'Leaking Faucet', 'The faucet in the kitchen is leaking and needs to be fixed.', 'Plumbing', 'high', 'open', NULL),
+(2, 2, 'Broken Heater', 'The heater is not working properly and needs repair.', 'HVAC', 'medium', 'in_progress', NULL),
+(3, 3, 'Electrical Issue', 'There are frequent power outages in the apartment.', 'Electrical', 'urgent', 'open', NULL),
+(4, 4, 'Pest Infestation', 'There are pests in the living room that need to be addressed.', 'Pest Control', 'high', 'open', NULL),
+(5, 5, 'Roof Leak', 'There is a leak in the roof that needs immediate attention.', 'Roofing', 'urgent', 'open', NULL);
 
 
 
 -- ==================================== update ==============================
 
-update owners set job = 'Sales Manager' where email = 'ali.mohamed@example.com';
+update owners set job = 'Sales Manager' where email = 'Mostafa.Mahmoud@gmail.com';
 
 update properties set status = 'rented' where property_id In  (select property_id from leases where status = 'active');
 
-update properties set status = 'maintenance' where property_id = @prop_modern
+update properties set status = 'maintenance' where property_id = 3
 
-update leases set monthly_rent = monthly_rent + 500 where lease_id = @lease_hanna;
+update leases set monthly_rent = monthly_rent + 500 where lease_id = 3;
 
-update maintenance_requests set status = 'resolved', updated_at = GETDATE() where property_id = @prop_sunny and title = 'Leaking Faucet';
+update maintenance_requests set status = 'resolved', updated_at = GETDATE() where property_id = 1 and title = 'Leaking Faucet';
 -- ==================================== delete ==============================
 Delete from payments where status = 'failed'
 
-Delete from maintenance_requests where request_id = (select max(request_id) from maintenance_requests where title = 'Pest Infestation' and property_id = @prop_beachfront);
+Delete from maintenance_requests where request_id = (select max(request_id) from maintenance_requests where title = 'Pest Infestation' and property_id = 4);
 
 -- ==================================== check ==============================
 
-select owners as table_name, count(*) as row_count from owners
+SELECT 'owners' AS table_name, COUNT(*) AS row_count FROM owners
+UNION ALL SELECT 'properties',           COUNT(*) FROM properties
+UNION ALL SELECT 'property_owners',      COUNT(*) FROM property_owners
+UNION ALL SELECT 'tenants',              COUNT(*) FROM tenants
+UNION ALL SELECT 'leases',               COUNT(*) FROM leases
+UNION ALL SELECT 'payments',             COUNT(*) FROM payments
+UNION ALL SELECT 'maintenance_requests', COUNT(*) FROM maintenance_requests;
 
-union all select properties , count(*) from properties
-union all select property_owners , count(*) from property_owners
-union all select tenants , count(*) from tenants
-union all select leases , count(*) from leases
-union all select payments , count(*) from payments
-union all select maintenance_requests , count(*) from maintenance_requests;
+-------------------------------- part 2 - select queries ---------------------------------
+select owner_id as id , name ,reg_date from owners
+Where job like 'sof%' or reg_date < '01-01-2026'
+order by name asc
+
+select * from properties as props
+where price between 1000 and 2000 
+order by props.price desc 
+
+select * from maintenance_requests as "maintenance requests" 
+where status = 'Open' and priority = 'high'
+order by request_date desc 
+
+select * from properties as props
+where price > (
+    select AVG(price) from properties
+)
+order by props.price desc
+
+-- part 3 - join queries
+
+
+--inner
+select name , title , property_id , status ,priority from maintenance_requests
+inner join tenants on tenants.tenant_id = maintenance_requests.tenant_id 
+
+--Left with 3 tables
+SELECT 
+    p.property_id AS Property_ID,
+    p.name AS Property_Name,
+    p.status AS Property_Status,
+    o.name AS Owner_Name,
+    o.phone AS Owner_Phone
+FROM properties AS p
+LEFT JOIN property_owners AS po 
+    ON p.property_id = po.property_id
+LEFT JOIN owners AS o 
+    ON po.owner_id = o.owner_id;
+
+--Right 
+select tenants.tenant_id, tenants.name, tenants.phone, leases.lease_id, leases.start_date, leases.monthly_rent
+from leases
+right join tenants on leases.tenant_id = tenants.tenant_id;
+
+--full
+select properties.property_id, properties.name, properties.city, maintenance_requests.request_id, maintenance_requests.title, maintenance_requests.status
+from properties
+full outer join maintenance_requests on properties.property_id = maintenance_requests.property_id;
+
+
+--  part 4 - aggregation queries
+
+-- COUNT + HAVING
+SELECT city, COUNT(*) AS property_count
+FROM properties
+GROUP BY city
+HAVING COUNT(*) >= 1;
+
+-- AVG
+SELECT city, CAST(AVG(price) AS DECIMAL(12,2)) AS avg_price
+FROM properties
+GROUP BY city;
+
+-- SUM
+SELECT status, SUM(monthly_rent) AS total_monthly_rent
+FROM leases
+GROUP BY status;
+
+-- MAX
+SELECT city, MAX(price) AS most_expensive
+FROM properties
+GROUP BY city;
+
+-- MIN
+SELECT status, MIN(monthly_rent) AS cheapest_lease
+FROM leases
+GROUP BY status;
+
+-- part 5 - views
+
+-- view 1: single table
+GO
+CREATE VIEW vw_available_properties AS
+SELECT property_id, name, city, price
+FROM properties;
+GO
+
+-- view 2: JOIN + GROUP BY
+CREATE VIEW vw_owner_property_count AS
+SELECT o.owner_id, o.name, COUNT(po.property_id) AS property_count
+FROM owners AS o
+LEFT JOIN property_owners AS po ON po.owner_id = o.owner_id
+GROUP BY o.owner_id, o.name;
+GO
+
+-- use both
+SELECT * FROM vw_available_properties;
+SELECT * FROM vw_owner_property_count ORDER BY property_count DESC;
+GO
+
+-- drop one
+DROP VIEW vw_owner_property_count;
+GO
