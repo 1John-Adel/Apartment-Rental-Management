@@ -220,7 +220,7 @@ insert INTO payments (lease_id, amount, date, method, gateway, status) VALUES
 (3, 1500.00, '2024-03-01', 'Cash', NULL, 'completed'),
 (4, 2500.00, '2024-04-01', 'Credit Card', 'Stripe', 'completed'),
 (5, 1000.00, '2024-05-01', 'Bank Transfer', NULL, 'completed');
-
+(6, 900.00, '2024-05-11', 'Credit Card', 'PayPal', 'failed');
 
 -- ===============================
 
@@ -237,7 +237,7 @@ insert INTO maintenance_requests (property_id, tenant_id, title, body, departmen
 
 update owners set job = 'Sales Manager' where email = 'Mostafa.Mahmoud@gmail.com';
 
-update properties set status = 'rented' where property_id In  (select property_id from leases where status = 'active');
+update properties set status = 'rented' where property_id In (select property_id from leases where status = 'active');
 
 update properties set status = 'maintenance' where property_id = 3
 
@@ -249,15 +249,12 @@ Delete from payments where status = 'failed'
 
 Delete from maintenance_requests where request_id = (select max(request_id) from maintenance_requests where title = 'Pest Infestation' and property_id = 4);
 
--- ==================================== check ==============================
+-- ==================================== truncate ==============================
 
-SELECT 'owners' AS table_name, COUNT(*) AS row_count FROM owners
-UNION ALL SELECT 'properties',           COUNT(*) FROM properties
-UNION ALL SELECT 'property_owners',      COUNT(*) FROM property_owners
-UNION ALL SELECT 'tenants',              COUNT(*) FROM tenants
-UNION ALL SELECT 'leases',               COUNT(*) FROM leases
-UNION ALL SELECT 'payments',             COUNT(*) FROM payments
-UNION ALL SELECT 'maintenance_requests', COUNT(*) FROM maintenance_requests;
+DROP TABLE IF EXISTS payments_backup;
+SELECT * INTO payments_backup FROM payments;
+TRUNCATE TABLE payments_backup;
+DROP TABLE payments_backup;
 
 -------------------------------- part 2 - select queries ---------------------------------
 select owner_id as id , name ,reg_date from owners
