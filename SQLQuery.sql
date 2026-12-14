@@ -221,8 +221,7 @@ insert INTO payments (lease_id, amount, date, method, gateway, status) VALUES
 (2, 800.00, '2024-02-01', 'Bank Transfer', NULL, 'completed'),
 (3, 1500.00, '2024-03-01', 'Cash', NULL, 'completed'),
 (4, 2500.00, '2024-04-01', 'Credit Card', 'Stripe', 'completed'),
-(5, 1000.00, '2024-05-01', 'Bank Transfer', NULL, 'completed');
-(6, 900.00, '2024-05-11', 'Credit Card', 'PayPal', 'failed');
+(5, 1000.00, '2024-05-01', 'Bank Transfer', NULL, 'failed');
 
 -- ===============================
 
@@ -230,9 +229,7 @@ insert INTO maintenance_requests (property_id, tenant_id, title, body, departmen
 (1, 1, 'Leaking Faucet', 'The faucet in the kitchen is leaking and needs to be fixed.', 'Plumbing', 'high', 'open', NULL),
 (2, 2, 'Broken Heater', 'The heater is not working properly and needs repair.', 'HVAC', 'medium', 'in_progress', NULL),
 (3, 3, 'Electrical Issue', 'There are frequent power outages in the apartment.', 'Electrical', 'urgent', 'open', NULL),
-(4, 4, 'Pest Infestation', 'There are pests in the living room that need to be addressed.', 'Pest Control', 'high', 'open', NULL),
 (5, 5, 'Roof Leak', 'There is a leak in the roof that needs immediate attention.', 'Roofing', 'urgent', 'open', NULL);
-
 
 
 -- ==================================== update ==============================
