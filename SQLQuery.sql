@@ -229,6 +229,7 @@ insert INTO maintenance_requests (property_id, tenant_id, title, body, departmen
 (1, 1, 'Leaking Faucet', 'The faucet in the kitchen is leaking and needs to be fixed.', 'Plumbing', 'high', 'open', NULL),
 (2, 2, 'Broken Heater', 'The heater is not working properly and needs repair.', 'HVAC', 'medium', 'in_progress', NULL),
 (3, 3, 'Electrical Issue', 'There are frequent power outages in the apartment.', 'Electrical', 'urgent', 'open', NULL),
+(4, 4, 'Pest Infestation', 'There are pests in the living room that need to be addressed.', 'Pest Control', 'high', 'open', NULL),
 (5, 5, 'Roof Leak', 'There is a leak in the roof that needs immediate attention.', 'Roofing', 'urgent', 'open', NULL);
 
 
@@ -238,7 +239,7 @@ update owners set job = 'Sales Manager' where email = 'Mostafa.Mahmoud@gmail.com
 
 update properties set status = 'rented' where property_id In (select property_id from leases where status = 'active');
 
-update properties set status = 'maintenance' where property_id = 3
+update properties set status = 'maintenance' where property_id = 3;
 
 update leases set monthly_rent = monthly_rent + 500 where lease_id = 3;
 
@@ -340,21 +341,19 @@ GO
 CREATE VIEW vw_available_properties AS
 SELECT property_id, name, city, price
 FROM properties;
-GO
+
 
 -- view 2: JOIN + GROUP BY
+GO
 CREATE VIEW vw_owner_property_count AS
 SELECT o.owner_id, o.name, COUNT(po.property_id) AS property_count
 FROM owners AS o
 LEFT JOIN property_owners AS po ON po.owner_id = o.owner_id
 GROUP BY o.owner_id, o.name;
-GO
 
 -- use both
 SELECT * FROM vw_available_properties;
 SELECT * FROM vw_owner_property_count ORDER BY property_count DESC;
-GO
 
 -- drop one
 DROP VIEW vw_owner_property_count;
-GO
